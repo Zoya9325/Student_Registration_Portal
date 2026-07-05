@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Registration Portal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Login Protection -->
+<script>
+if(localStorage.getItem("studentLoggedIn") !== "true"){
+    window.location.href = "login.html";
+}
+</script>
+
+<div class="container">
+
+<h2>Student Registration Portal</h2>
+
+<form id="studentForm">
+
+<input type="text" id="name" placeholder="Student Name" required>
+
+<input type="email" id="email" placeholder="Email Address" required>
+
+<input type="tel" id="phone" placeholder="Phone Number" required>
+
+<div class="gender">
+<label><input type="radio" name="gender" value="Male" required> Male</label>
+
+<label><input type="radio" name="gender" value="Female"> Female</label>
+
+<label><input type="radio" name="gender" value="Other"> Other</label>
+</div>
+
+<select id="course" required>
+<option value="">Select Course</option>
+<option>Computer Science</option>
+<option>Information Technology</option>
+<option>Artificial Intelligence & Data Science</option>
+<option>Electronics & Telecommunication</option>
+<option>Mechanical Engineering</option>
+<option>Civil Engineering</option>
+</select>
+
+<input type="number" id="age" placeholder="Age" min="16" max="30" required>
+
+<textarea id="address" rows="3" placeholder="Address" required></textarea>
+
+<button type="submit">Register Student</button>
+
+<button type="button" onclick="logout()">Logout</button>
+
+</form>
+
+<h3>Registered Students</h3>
+
+<table>
+
+<thead>
+
+<tr>
+<th>Name</th>
+<th>Email</th>
+<th>Phone</th>
+<th>Gender</th>
+<th>Course</th>
+<th>Age</th>
+<th>Action</th>
+</tr>
+
+</thead>
+
+<tbody id="studentList">
+
+</tbody>
+
+</table>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
